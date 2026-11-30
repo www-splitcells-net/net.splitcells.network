@@ -118,6 +118,9 @@
     because it tried to open a website with the most common URL.
     In other words `https://localhost:8443/index.html` becomes `https://localhost:8443`.
 ### Minor Changes
+* **2026-11-26 \#37**: Run integration tests in the daily CI via `bin/repos.test.optional.sh`.
+  For this, `bin/env.setup.sh` installs Playwright and its system dependencies for full stack tests.
+  The new project `net.splitcells.worker.container.pom` provides the Playwright dependency for this installation.
 * **2023-08-14 \#249**: Split `net.splitcells.network` root project into a root project,
   that is used for building all network projects,
   and a network file project containing documentation.
