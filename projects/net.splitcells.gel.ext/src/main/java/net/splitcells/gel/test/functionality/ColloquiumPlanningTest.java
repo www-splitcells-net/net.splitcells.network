@@ -211,6 +211,21 @@ public class ColloquiumPlanningTest extends TestSuiteI {
         });
     }
 
+    /**
+     * This Data is provided by the ColloquiumExample class.
+     *
+     * @param studentCount
+     * @param examCount
+     * @param examinerCount
+     * @param checkerCount
+     * @param weekCount
+     * @param examDayCountPerWeek
+     * @param shiftsPerDayCount
+     * @param roomCount
+     * @param randomness
+     * @return
+     */
+    @Deprecated
     public Problem randomColloquiumPlanning(int studentCount, int examCount, int examinerCount, int checkerCount,
                                             int weekCount
             , int examDayCountPerWeek, int shiftsPerDayCount, int roomCount, Randomness randomness) {
