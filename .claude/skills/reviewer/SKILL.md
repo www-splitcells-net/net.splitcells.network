@@ -8,3 +8,4 @@ Check if the subject is understandable.
 Check if the subject has bugs.
 Check if the subject is required.
 Check if the subject has security vulnerabilities.
+Check if code is intuitive.
