@@ -53,4 +53,4 @@ mkdir -p $networkLogRepo/src/main/resources/net/splitcells/network/worker/daily-
 find . -type f -name '*.jacoco.exec' -print -exec cp {} $networkLogRepo/src/main/resources/net/splitcells/network/worker/daily-ci/jacoco.exec/ \;
 ls -al $networkLogRepo/src/main/resources/net/splitcells/network/worker/daily-ci/
 cd $networkLogRepo
-git diff --exit-code || git commit -sam "Update code coverage report of daily CI #32"
+git diff --exit-code && echo Nothing changed regarding the code coverage report in daily CI. || git commit -sam "Update code coverage report of daily CI #32"
