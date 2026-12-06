@@ -44,12 +44,19 @@ public class FileBasedAuthenticationProvider implements AuthenticationProvider {
         val userCredentials = (UsernamePasswordCredentials) credentials;
         final var username = userCredentials.getUsername();
         final var userSession = authenticator.userSession(Login.login(username, userCredentials.getPassword()));
-        if (INSECURE_USER_SESSION.equals(userSession)) {
-            return Future.failedFuture("The password for `"
-                    + username
-                    + "` is unknown.");
-        } else if (ANONYMOUS_USER_SESSION.equals(userSession)) {
-            return Future.failedFuture("The username `" + username + "` is unknown.");
+        try {
+            if (INSECURE_USER_SESSION.equals(userSession)) {
+                authenticator.endSession(userSession);
+                return Future.failedFuture("The password for `"
+                        + username
+                        + "` is unknown.");
+            } else if (ANONYMOUS_USER_SESSION.equals(userSession)) {
+                authenticator.endSession(userSession);
+                return Future.failedFuture("The username `" + username + "` is unknown.");
+            }
+        } catch (Throwable t) {
+            authenticator.endSession(userSession);
+            return Future.failedFuture("For the username `" + username + "` a unknown error happened.");
         }
         final var user = User.fromName(username);
         user.attributes().put(LOGIN_KEY, userSession);
