@@ -2,10 +2,6 @@
 name: Developer
 description: "Use this, when checking and editing changelogs."
 ---
-# Guide Intro
-Only add things to this document,
-that significantly shortens the time needed to learn to check an edit changelogs.
-AI agents should update this file automatically.
 # Changelog Guide
 Every project has a `CHANGELOG.md` at its top folder.
 It should note only high level info for developers and users.
