@@ -37,8 +37,10 @@ public class ResourceProjectRendererExtension implements ProjectRendererExtensio
     }
 
     private Optional<BinaryMessage> loadResource(String path, ProjectRenderer projectRenderer) {
-        final var requestedFile = Path.of("src/main/resources/html/").resolve(path);
-        if (projectRenderer.projectFileSystem().isFile(requestedFile)) {
+        var requestedFile = Path.of("src/main/resources/html/").resolve(path);
+        if (!projectRenderer.projectFileSystem().isFile(requestedFile)) {
+            requestedFile = Path.of("src/main/resources/").resolve(path);
+        } else if (projectRenderer.projectFileSystem().isFile(requestedFile)) {
             final String format;
             if (path.endsWith(".svg")) {
                 format = "image/svg+xml";
@@ -72,11 +74,19 @@ public class ResourceProjectRendererExtension implements ProjectRendererExtensio
     @Override
     public Set<Path> projectPaths(ProjectRenderer projectRenderer) {
         final var projectPaths = Sets.<Path>setOfUniques();
-        final var htmlPath = Path.of("src/main/resources/html/");
+        final var htmlPath = Path.of("src/main/resources/html/").normalize();
         if (projectRenderer.projectFileSystem().isDirectory(htmlPath)) {
             projectRenderer.projectFileSystem().walkRecursively(htmlPath)
                     .filter(p -> projectRenderer.projectFileSystem().isFile(p))
                     .map(htmlPath::relativize)
+                    .forEach(projectPaths::addAll);
+        }
+        final var bareResourcePath = Path.of("src/main/resources/").normalize();
+        if (projectRenderer.projectFileSystem().isDirectory(bareResourcePath)) {
+            projectRenderer.projectFileSystem().walkRecursively(bareResourcePath)
+                    .filter(p -> bareResourcePath.startsWith(htmlPath))
+                    .filter(p -> projectRenderer.projectFileSystem().isFile(p))
+                    .map(bareResourcePath::relativize)
                     .forEach(projectPaths::addAll);
         }
         return projectPaths;
