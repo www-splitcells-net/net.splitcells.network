@@ -16,6 +16,7 @@ import net.splitcells.dem.lang.annotations.JavaLegacy;
 import net.splitcells.website.server.security.authentication.Authentication;
 import net.splitcells.website.server.security.authentication.Authenticator;
 import net.splitcells.website.server.security.authentication.Login;
+import net.splitcells.website.server.security.authentication.UserSession;
 
 import static net.splitcells.dem.Dem.configValue;
 import static net.splitcells.website.server.security.authentication.UserSession.ANONYMOUS_USER_SESSION;
@@ -35,8 +36,12 @@ public class FileBasedAuthenticationProvider implements AuthenticationProvider {
     }
 
     /**
-     * This method will never log the password entered by the user or the actual password,
-     * in order to avoid security problems.
+     * <p>This method will never log the password entered by the user or the actual password,
+     * in order to avoid security problems.</p>
+     * <p>TODO Allow {@link UserSession#INSECURE_USER_SESSION} and {@link UserSession#ANONYMOUS_USER_SESSION},
+     * as without any real rights these should not cause a problem.
+     * This would be used to render the site according these user rights,
+     * where for instance the missing of right could be stated.</p>
      *
      * @param credentials The credentials
      */
