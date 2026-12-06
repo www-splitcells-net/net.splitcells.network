@@ -9,7 +9,7 @@ git add . && git diff --quiet && git diff --cached --quiet || sh -c "echo There 
 bin/ai.prompt.sh "Maintain the changelogs."
 bin/ai.prompt.sh "Pick a random documentation file and check it."
 bin/ai.prompt.sh "Pick a random source code file and check it's comments."
-bin/ai.prompt.sh "Search for security vulnerabilities in source code."
+bin/ai.prompt.sh "Search for security vulnerabilities in all source code."
 bin/ai.prompt.sh "Pick a random part of the project. How do you dislike or like the architecture of that part?"
 bin/ai.prompt.sh "Review a random file."
 bin/ai.prompt.sh "Check the project's guidelines."
