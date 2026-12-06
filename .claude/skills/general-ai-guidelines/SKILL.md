@@ -7,6 +7,8 @@ Always check the prompt if everything is clear, consistent, correct and understa
 Ask open questions.
 Check why the prompt is done.
 Rate the prompt.
+# Adhere to the project's guidelines.
+These are located in the folders named `guidelines`.
 # Maintain skill files.
 Consider updating skill files.
 Only add things to this SKILL.md document,
