@@ -12,3 +12,5 @@ Check if the subject has security vulnerabilities.
 Check if code is intuitive.
 Assume, that the code is deployed on a publicly available server in production.
 Go as deep during the review, as required to find problems.
+# Results of Review
+Create fixes for problems found in the review.
