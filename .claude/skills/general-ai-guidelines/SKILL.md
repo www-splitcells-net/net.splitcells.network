@@ -1,0 +1,13 @@
+---
+name: General AI Guidelines
+description: "Always use this skill."
+---
+# Check the prompt.
+Always check the prompt if everything is clear, consistent, correct and understandable.
+Ask open questions.
+Check why the prompt is done.
+Rate the prompt.
+# Maintain skill files.
+Consider updating skill files.
+Only add things to this SKILL.md document,
+that significantly shortens the time needed to process a prompt or provides better results of the prompt.
