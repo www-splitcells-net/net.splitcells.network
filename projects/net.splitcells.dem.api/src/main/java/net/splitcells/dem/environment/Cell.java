@@ -5,15 +5,18 @@ package net.splitcells.dem.environment;
 
 import net.splitcells.dem.Dem;
 import net.splitcells.dem.data.set.list.List;
+import net.splitcells.dem.data.set.list.Lists;
 import net.splitcells.dem.environment.config.ProgramRepresentative;
 import net.splitcells.dem.environment.config.framework.Option;
 import net.splitcells.dem.environment.resource.Service;
+import net.splitcells.dem.lang.annotations.ReturnsThis;
 import net.splitcells.dem.lang.tree.Tree;
 import net.splitcells.dem.object.Discoverable;
 
 import java.util.Optional;
 import java.util.function.Consumer;
 
+import static net.splitcells.dem.data.set.list.Lists.list;
 import static net.splitcells.dem.data.set.list.Lists.toList;
 import static net.splitcells.dem.lang.tree.TreeI.tree;
 import static net.splitcells.dem.utils.StreamUtils.stream;
@@ -109,6 +112,13 @@ public interface Cell extends Consumer<Environment>, Discoverable, Option<Consum
 
     @Override
     default Consumer<Environment> defaultValue() {
+        return this;
+    }
+
+    @ReturnsThis default Cell applyConfigToCells(Environment env, Consumer<Environment> config, Class<? extends Cell>... cells) {
+        config.accept(env);
+        list(cells).forEach(env::withCell);
+        config.accept(env);
         return this;
     }
 
