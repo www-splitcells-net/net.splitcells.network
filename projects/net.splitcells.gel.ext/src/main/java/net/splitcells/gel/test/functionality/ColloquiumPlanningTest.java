@@ -50,12 +50,6 @@ import static net.splitcells.gel.solution.optimization.meta.hill.climber.Functio
 import static net.splitcells.gel.solution.optimization.primitive.repair.ConstraintGroupBasedOfflineRepair.simpleConstraintGroupBasedOfflineRepair;
 import static net.splitcells.gel.solution.optimization.primitive.OfflineLinearInitialization.offlineLinearInitialization;
 
-/**
- * <p>TODO IDEA Test object orientation by making all people an instance of a certain class.</p>
- * <p>TODO IDEA The number of days with exams for a teacher should be smaller or equals to a given number.</p>
- * <p>TODO Pupil and teachers are not available on certain days or at certain shifts in certain days.</p>
- * <p>TODO Preferred days and shifts for pupil and teachers.</p>
- */
 public class ColloquiumPlanningTest extends TestSuiteI {
     public static final Attribute<Integer> STUDENTS = integerAttribute("students");
     public static final Attribute<Integer> EXAMINER = integerAttribute("examiner");
@@ -64,11 +58,7 @@ public class ColloquiumPlanningTest extends TestSuiteI {
     public static final Attribute<Integer> DATE = integerAttribute("date");
     public static final Attribute<Integer> ROOM_NUMBER = integerAttribute("room-number");
 
-    /**
-     * <p>TODO Too many teachers are present. Therefore, the problem is probably too easy.
-     * Creating a new harder instance would be best, because these values are of historical value.</p>
-     * <p>The number students, examiners etc., where created from a real instance at a school.</p>
-     */
+    @Deprecated
     @CapabilityTest
     @DisabledTest
     public void testRandomInstanceSolving() {
@@ -102,12 +92,7 @@ public class ColloquiumPlanningTest extends TestSuiteI {
         })).requireErrorFree();
     }
 
-    /**
-     * This test shows, that the {@link FunctionalHillClimber} is not able to solve this problem
-     * as efficiently as the {@link ConstraintGroupBasedOfflineRepair}.
-     * This is done by trying as many allocations via the {@link FunctionalHillClimber} as is done
-     * in {@link #testRandomInstanceSolving} via the {@link ConstraintGroupBasedOfflineRepair}.
-     */
+    @Deprecated
     @CapabilityTest
     @DisabledTest
     public void testComplexity() {
@@ -141,6 +126,7 @@ public class ColloquiumPlanningTest extends TestSuiteI {
      * , Xml.parse(initialSolutionTemplate).getDocumentElement())));
      * }
      */
+    @Deprecated
     @DisabledTest
     public void testCurrentDevelopment() {
         final var testSubject = randomColloquiumPlanning
@@ -253,11 +239,7 @@ public class ColloquiumPlanningTest extends TestSuiteI {
         return colloquiumPlanning(demands, supplies);
     }
 
-    /**
-     * <p>TODO Every examiner and observer wants to minimize the number of days with exams.</p>
-     * <p>TODO Every examiner and observer wants to minimize the pause between 2 exams of one day.</p>
-     * <p>TODO Every examiner and observer wants to minimize the number of room switches per day.</p>
-     */
+    @Deprecated
     public Problem colloquiumPlanning(List<List<Object>> demands, List<List<Object>> supplies) {
         return defineProblem("colloquium-planning")
                 .withDemandAttributes(STUDENTS, EXAMINER, OBSERVER)
@@ -472,6 +454,7 @@ public class ColloquiumPlanningTest extends TestSuiteI {
     /**
      * TODO
      */
+    @Deprecated
     private Constraint studentSpecificConstraints() {
         return forAll();
     }
@@ -479,6 +462,7 @@ public class ColloquiumPlanningTest extends TestSuiteI {
     /**
      * TODO
      */
+    @Deprecated
     private Constraint examinerSpecificConstraints() {
         return forAll();
     }
@@ -486,6 +470,7 @@ public class ColloquiumPlanningTest extends TestSuiteI {
     /**
      * TODO
      */
+    @Deprecated
     private Constraint checkerSpecificConstraints() {
         return forAll();
     }
