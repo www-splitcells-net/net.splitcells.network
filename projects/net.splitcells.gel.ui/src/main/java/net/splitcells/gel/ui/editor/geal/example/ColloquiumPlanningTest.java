@@ -5,6 +5,7 @@ package net.splitcells.gel.ui.editor.geal.example;
 
 import lombok.val;
 import net.splitcells.dem.testing.annotations.CapabilityTest;
+import net.splitcells.dem.testing.annotations.UnitTest;
 import net.splitcells.gel.editor.GelEditorFileSystem;
 import net.splitcells.gel.editor.geal.examples.ColloquiumExample;
 import net.splitcells.gel.solution.optimization.meta.hill.climber.FunctionalHillClimber;
@@ -36,7 +37,7 @@ public class ColloquiumPlanningTest {
      */
     @CapabilityTest public void testCompleteness() {
         val editor = editor("test-subject", ANONYMOUS_PATH);
-        editor.saveData("demands.csv", editorData(CSV, toBytes(net.splitcells.gel.editor.geal.examples.ColloquiumExample.demandsCsv())));
+        editor.saveData("demands.csv", editorData(CSV, toBytes(ColloquiumExample.demandsCsv())));
         editor.saveData("supplies.csv", editorData(CSV, toBytes(ColloquiumExample.suppliesCsv())));
         editor.interpret(parseGealSourceUnit(configValue(GelEditorFileSystem.class).readString("src/main/resources/html/net/splitcells/gel/editor/geal/examples/colloquium-planning.txt")));
         editor.optimize();
@@ -49,11 +50,29 @@ public class ColloquiumPlanningTest {
      */
     @CapabilityTest public void testComplexity() {
         val editor = editor("test-subject", ANONYMOUS_PATH);
-        editor.saveData("demands.csv", editorData(CSV, toBytes(net.splitcells.gel.editor.geal.examples.ColloquiumExample.demandsCsv())));
+        editor.saveData("demands.csv", editorData(CSV, toBytes(ColloquiumExample.demandsCsv())));
         editor.saveData("supplies.csv", editorData(CSV, toBytes(ColloquiumExample.suppliesCsv())));
         editor.interpret(parseGealSourceUnit(configValue(GelEditorFileSystem.class).readString("src/main/resources/html/net/splitcells/gel/editor/geal/examples/colloquium-planning.txt")));
         val solution = editor.getSolutions().values().iterator().next();
         solution.optimize(functionalHillClimber(400 * 177));
         bool(solution.isOptimal()).requireFalse();
+    }
+
+    @UnitTest public void testRatingsOfSingleExam() {
+        val editor = editor("test-subject", ANONYMOUS_PATH);
+        editor.saveData("demands.csv", editorData(CSV, toBytes(
+                """
+                        student,examiner,observer
+                        1,1,1
+                        """)));
+        editor.saveData("supplies.csv", editorData(CSV, toBytes("""
+                        date,shift,roomNumber
+                        1,1,1
+                        """)));
+        editor.interpret(parseGealSourceUnit(configValue(GelEditorFileSystem.class).readString("src/main/resources/html/net/splitcells/gel/editor/geal/examples/colloquium-planning.txt")));
+        editor.optimize();
+        val solution = editor.getSolutions().values().iterator().next();
+        solution.unorderedLines().requireSizeOf(1);
+        require(solution.isComplete());
     }
 }

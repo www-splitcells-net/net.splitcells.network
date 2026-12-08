@@ -270,13 +270,6 @@ public class ColloquiumPlanningTest extends TestSuiteI {
     }
 
     @IntegrationTest
-    public void testRatingsOfSingleExam() {
-        Solution testSubject = colloquiumPlanning(list(list(1, 1, 1)), list(list(1, 1, 1))).asSolution();
-        testSubject.optimize(offlineLinearInitialization());
-        testSubject.constraint().rating().requireEqualsTo(noCost());
-    }
-
-    @IntegrationTest
     public void testRatingsOfPeopleWithMultipleExamClones() {
         Solution testSubject = colloquiumPlanning
                 (list
