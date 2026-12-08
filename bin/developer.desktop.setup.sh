@@ -21,7 +21,7 @@ command -v sudo && command -v snap && sudo snap install claude-code
 sudo apt install tea # This is a Codeberg client, that is used for creating pull requests.
 
 # Java and Maven
-sudo apt install -y openjdk-21-jdk
+sudo apt install -y openjdk-25-jdk
 curl -s "https://get.sdkman.io" | bash
 source "/home/mavo-stream/.sdkman/bin/sdkman-init.sh"
 sdk install maven
