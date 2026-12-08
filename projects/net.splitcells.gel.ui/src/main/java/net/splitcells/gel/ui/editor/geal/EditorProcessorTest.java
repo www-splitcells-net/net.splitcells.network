@@ -8,8 +8,8 @@ import net.splitcells.dem.testing.annotations.CapabilityTest;
 import net.splitcells.dem.testing.annotations.IntegrationTest;
 import net.splitcells.dem.testing.annotations.UnitTest;
 import net.splitcells.gel.editor.GelEditorFileSystem;
+import net.splitcells.gel.editor.geal.examples.ColloquiumExample;
 import net.splitcells.gel.ui.GelUiCell;
-import net.splitcells.gel.ui.editor.geal.example.ColloquiumExample;
 import net.splitcells.website.server.messages.FormUpdate;
 import net.splitcells.website.server.processor.Request;
 
@@ -17,8 +17,6 @@ import static net.splitcells.dem.Dem.configValue;
 import static net.splitcells.dem.Dem.process;
 import static net.splitcells.dem.lang.tree.TreeI.tree;
 import static net.splitcells.dem.resource.Trail.trail;
-import static net.splitcells.dem.testing.Assertions.waitUntilRequirementIsTrue;
-import static net.splitcells.dem.utils.StringUtils.requireNonEmptyString;
 import static net.splitcells.dem.utils.StringUtils.requirePrefixAbsence;
 import static net.splitcells.gel.ui.editor.geal.EditorProcessor.*;
 import static net.splitcells.website.server.client.HtmlClients.htmlClient;
@@ -81,7 +79,7 @@ public class EditorProcessorTest {
         final var requestTree = tree("");
         requestTree.withProperty(PROBLEM_DEFINITION
                 , configValue(GelEditorFileSystem.class).readString("src/main/resources/html/net/splitcells/gel/editor/geal/examples/colloquium-planning.txt"));
-        requestTree.withProperty("demands.csv", ColloquiumExample.demandsCsv());
+        requestTree.withProperty("demands.csv", net.splitcells.gel.editor.geal.examples.ColloquiumExample.demandsCsv());
         requestTree.withProperty("supplies.csv", ColloquiumExample.suppliesCsv());
         final var request = Request.<Tree>request(trail(), requestTree);
         testSubject
