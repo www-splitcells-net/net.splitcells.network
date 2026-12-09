@@ -20,6 +20,7 @@ import static net.splitcells.gel.editor.Editor.editor;
 import static net.splitcells.gel.editor.EditorData.editorData;
 import static net.splitcells.gel.editor.geal.parser.SourceUnitParser.parseGealSourceUnit;
 import static net.splitcells.gel.solution.optimization.meta.hill.climber.FunctionalHillClimber.functionalHillClimber;
+import static net.splitcells.gel.solution.optimization.primitive.OnlineLinearInitialization.onlineLinearInitialization;
 import static net.splitcells.website.Format.CSV;
 
 public class ColloquiumPlanningTest {
@@ -54,7 +55,10 @@ public class ColloquiumPlanningTest {
         editor.saveData("supplies.csv", editorData(CSV, toBytes(ColloquiumExample.suppliesCsv())));
         editor.interpret(parseGealSourceUnit(configValue(GelEditorFileSystem.class).readString("src/main/resources/html/net/splitcells/gel/editor/geal/examples/colloquium-planning.txt")));
         val solution = editor.getSolutions().values().iterator().next();
-        solution.optimize(functionalHillClimber(400 * 177));
+        solution.history().processWithHistory(() -> {
+            onlineLinearInitialization().optimize(solution);
+            solution.optimize(functionalHillClimber(400 * 177));
+        });
         bool(solution.isOptimal()).requireFalse();
     }
 
