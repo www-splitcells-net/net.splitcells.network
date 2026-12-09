@@ -21,6 +21,10 @@ import static net.splitcells.gel.solution.optimization.meta.LinearIterator.linea
 import static net.splitcells.gel.solution.optimization.primitive.FreeSupplySwitcher.freeSupplySwitcher;
 import static net.splitcells.gel.solution.optimization.primitive.UsedSupplySwitcher.usedSupplySwitcher;
 
+/**
+ * @deprecated Remove this class, when the {@link OnlineOptimization} version is implemented.
+ */
+@Deprecated
 public class FunctionalHillClimber implements OfflineOptimization {
 
     public static FunctionalHillClimber functionalHillClimber(int i) {
