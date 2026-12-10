@@ -3,39 +3,20 @@
  */
 package net.splitcells.gel.solution.history;
 
-import static java.util.stream.IntStream.rangeClosed;
-import static net.splitcells.dem.data.atom.Bools.require;
-import static net.splitcells.dem.data.atom.Integers.requireEqualInts;
-import static net.splitcells.dem.data.set.list.Lists.toList;
-import static net.splitcells.dem.environment.config.StaticFlags.ENFORCING_UNIT_CONSISTENCY;
-import static net.splitcells.dem.lang.tree.Tree.toStringPathsDescription;
-import static net.splitcells.dem.lang.tree.TreeI.tree;
-import static net.splitcells.dem.utils.ExecutionException.execException;
-import static net.splitcells.dem.utils.NotImplementedYet.notImplementedYet;
-import static net.splitcells.dem.data.set.list.Lists.list;
-import static net.splitcells.dem.utils.StreamUtils.reverse;
-import static net.splitcells.gel.data.table.Tables.table;
-import static net.splitcells.gel.data.view.attribute.AttributeI.attribute;
-import static net.splitcells.gel.solution.history.meta.MetaDataI.metaData;
-import static net.splitcells.gel.solution.history.meta.type.AllocationNaturalArgumentation.allocationNaturalArgumentation;
-import static net.splitcells.gel.solution.history.meta.type.AllocationRating.allocationRating;
-import static net.splitcells.gel.solution.history.meta.type.CompleteRating.completeRating;
-
 import lombok.val;
 import net.splitcells.dem.data.set.list.List;
 import net.splitcells.dem.data.set.list.ListView;
 import net.splitcells.dem.lang.tree.Tree;
 import net.splitcells.dem.utils.ExecutionException;
+import net.splitcells.gel.data.table.AfterAdditionSubscriber;
+import net.splitcells.gel.data.table.BeforeRemovalSubscriber;
 import net.splitcells.gel.data.table.Table;
 import net.splitcells.gel.data.table.TableEvent;
 import net.splitcells.gel.data.table.history.TableEventType;
-import net.splitcells.gel.solution.Solution;
-import net.splitcells.gel.data.view.column.ColumnView;
-import net.splitcells.gel.data.table.AfterAdditionSubscriber;
-import net.splitcells.gel.data.table.BeforeRemovalSubscriber;
 import net.splitcells.gel.data.view.Line;
 import net.splitcells.gel.data.view.attribute.Attribute;
-import net.splitcells.gel.solution.history.event.AllocationChangeType;
+import net.splitcells.gel.data.view.column.ColumnView;
+import net.splitcells.gel.solution.Solution;
 import net.splitcells.gel.solution.history.meta.type.AllocationNaturalArgumentation;
 import net.splitcells.gel.solution.history.meta.type.AllocationRating;
 import net.splitcells.gel.solution.history.meta.type.CompleteRating;
@@ -45,6 +26,23 @@ import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+import static java.util.stream.IntStream.rangeClosed;
+import static net.splitcells.dem.data.atom.Bools.require;
+import static net.splitcells.dem.data.atom.Integers.requireEqualInts;
+import static net.splitcells.dem.data.set.list.Lists.list;
+import static net.splitcells.dem.data.set.list.Lists.toList;
+import static net.splitcells.dem.environment.config.StaticFlags.ENFORCING_UNIT_CONSISTENCY;
+import static net.splitcells.dem.lang.tree.Tree.toStringPathsDescription;
+import static net.splitcells.dem.lang.tree.TreeI.tree;
+import static net.splitcells.dem.utils.NotImplementedYet.notImplementedYet;
+import static net.splitcells.dem.utils.StreamUtils.reverse;
+import static net.splitcells.gel.data.table.Tables.table;
+import static net.splitcells.gel.data.view.attribute.AttributeI.attribute;
+import static net.splitcells.gel.solution.history.meta.MetaDataI.metaData;
+import static net.splitcells.gel.solution.history.meta.type.AllocationNaturalArgumentation.allocationNaturalArgumentation;
+import static net.splitcells.gel.solution.history.meta.type.AllocationRating.allocationRating;
+import static net.splitcells.gel.solution.history.meta.type.CompleteRating.completeRating;
+
 /**
  * <p>TODO TOFIX The variable isRegisterEventIsEnabled is used incorrectly.</p>
  * <p>TODO Limit or disable metadata in order to improve runtime performance.</p>
@@ -53,6 +51,15 @@ public class HistoryI implements History {
 
     public static History historyI(Solution solution) {
         return new HistoryI(solution);
+    }
+
+    public static Table assignmentEvents(Solution argSolution, List<Attribute<?>> argValueAttributes) {
+        argSolution.headerView2().stream()
+                .map(a -> attribute(a.type(), VALUE_PREFIX + a.name()))
+                .forEach(argValueAttributes::add);
+        val header = list(EVENT_ID, EVENT_TYPE, DEMAND, SUPPLY, META_DATA, REASON);
+        argValueAttributes.forEach(header::add);
+        return table("history", argSolution, header);
     }
 
     private static final String ERROR_HISTORY_DISABLED = "History is disabled.";
@@ -68,12 +75,7 @@ public class HistoryI implements History {
     private final List<Attribute<?>> valueAttributes = list();
 
     private HistoryI(Solution solution) {
-        solution.headerView2().stream()
-                .map(a -> attribute(a.type(), VALUE_PREFIX + a.name()))
-                .forEach(valueAttributes::add);
-        val header = list(EVENT_ID, EVENT_TYPE, DEMAND, SUPPLY, META_DATA, REASON);
-        valueAttributes.forEach(header::add);
-        assignments = table("history", solution, header);
+        assignments = assignmentEvents(solution, valueAttributes);
         this.solution = solution;
         solution.subscribeToAfterAdditions(this);
         solution.subscribeToBeforeRemoval(this);
