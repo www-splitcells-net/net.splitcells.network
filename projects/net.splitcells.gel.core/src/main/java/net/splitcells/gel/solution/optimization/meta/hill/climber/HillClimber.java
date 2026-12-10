@@ -3,22 +3,38 @@
  */
 package net.splitcells.gel.solution.optimization.meta.hill.climber;
 
+import lombok.val;
+import net.splitcells.gel.rating.framework.Rating;
 import net.splitcells.gel.solution.Solution;
 import net.splitcells.gel.solution.optimization.OnlineOptimization;
 
-import java.util.function.Supplier;
+import java.util.Optional;
+import java.util.function.Predicate;
 
 public class HillClimber implements OnlineOptimization {
-    public static HillClimber hillClimber(Supplier<Solution> argPlanner, OnlineOptimization argBaseOptimization) {
+    public static HillClimber hillClimber(Predicate<Solution> argPlanner, OnlineOptimization argBaseOptimization) {
         return new HillClimber(argPlanner, argBaseOptimization);
     }
-    private final Supplier<Solution> planner;
+
+    private final Predicate<Solution> planner;
     private final OnlineOptimization baseOptimization;
-    private HillClimber(Supplier<Solution> argPlanner, OnlineOptimization argBaseOptimization) {
+
+    private HillClimber(Predicate<Solution> argPlanner, OnlineOptimization argBaseOptimization) {
         planner = argPlanner;
         baseOptimization = argBaseOptimization;
     }
-    @Override public void optimize(Solution solution) {
 
+    @Override public void optimize(Solution solution) {
+        val startRating = solution.constraint().rating();
+        val startHistoryIndex = solution.history().currentIndex();
+        Optional<Rating> bestRating = Optional.empty();
+        while (planner.test(solution)) {
+            baseOptimization.optimize(solution);
+            val nextRating = solution.constraint().rating();
+            if (bestRating.isEmpty() || nextRating.betterThan(bestRating.get())) {
+                bestRating = Optional.of(nextRating);
+            }
+            solution.history().resetTo(startHistoryIndex);
+        }
     }
 }
