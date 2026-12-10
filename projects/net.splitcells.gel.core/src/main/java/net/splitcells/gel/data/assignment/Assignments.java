@@ -3,14 +3,15 @@
  */
 package net.splitcells.gel.data.assignment;
 
-import static net.splitcells.dem.data.set.Sets.setOfUniques;
-import static net.splitcells.dem.data.set.Sets.toSetOfUniques;
-import static net.splitcells.dem.utils.NotImplementedYet.notImplementedYet;
-
 import net.splitcells.dem.data.set.Set;
+import net.splitcells.dem.lang.annotations.ReturnsThis;
 import net.splitcells.dem.object.Discoverable;
 import net.splitcells.gel.data.allocation.Allocations;
 import net.splitcells.gel.data.view.Line;
+
+import static net.splitcells.dem.data.set.Sets.toSetOfUniques;
+import static net.splitcells.dem.utils.NotImplementedYet.notImplementedYet;
+import static net.splitcells.gel.solution.history.History.*;
 
 /**
  * <p>Allows multiple assignments for each one of {@link #demands()} and for each one of {@link #supplies()}.</p>
@@ -25,12 +26,20 @@ import net.splitcells.gel.data.view.Line;
  * </p>
  */
 public interface Assignments extends Allocations {
-    
+
     void subscribeAssignments(AssignmentSubscriber subscriber);
-    
+
     void process(AssignmentEvent event);
-    
+
     Line assign(Line demand, Line supply);
+
+    @ReturnsThis default Assignments replay(Line assignmentLine) {
+        switch (assignmentLine.value(EVENT_TYPE)) {
+            case ADDITION -> assign(assignmentLine.value(DEMAND), assignmentLine.value(SUPPLY));
+            case REMOVAL -> deallocate(assignmentLine.value(DEMAND), assignmentLine.value(SUPPLY));
+        }
+        return this;
+    }
 
     /**
      * Removes all allocations,
