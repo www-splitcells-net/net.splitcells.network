@@ -13,6 +13,7 @@ import java.util.function.Predicate;
 
 import static java.util.stream.IntStream.rangeClosed;
 import static net.splitcells.dem.data.set.list.Lists.list;
+import static net.splitcells.dem.utils.NotImplementedYet.notImplementedYet;
 import static net.splitcells.gel.solution.history.HistoryI.assignmentEvents;
 
 public class HillClimber implements OnlineOptimization {
@@ -49,7 +50,9 @@ public class HillClimber implements OnlineOptimization {
             solution.history().resetTo(startHistoryIndex);
         }
         if (bestRating.isEmpty() && bestRating.get().betterThan(startRating)) {
-
+            rangeClosed(startHistoryIndex, bestIndex.orElseThrow()).forEach(i -> {
+                throw notImplementedYet();
+            });
         }
     }
 }
