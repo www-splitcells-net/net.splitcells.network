@@ -53,6 +53,8 @@ import java.util.function.Supplier;
  */
 public interface History extends Table, AfterAdditionSubscriber, BeforeRemovalSubscriber {
     /**
+     * The order of these event determine the order at which these are applied.
+     * They are in ascending order with steps of 1 and without any gaps.
      * The event ID is required, as there is no guarantee, that {@link Line#index()} is in ascending order.
      */
     Attribute<Integer> EVENT_ID = attribute(Integer.class, "event-id");
