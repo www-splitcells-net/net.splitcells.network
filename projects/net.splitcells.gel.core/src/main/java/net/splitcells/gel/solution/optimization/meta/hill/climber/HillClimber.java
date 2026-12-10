@@ -10,6 +10,11 @@ import net.splitcells.gel.solution.optimization.OnlineOptimization;
 
 import java.util.Optional;
 import java.util.function.Predicate;
+import java.util.stream.IntStream;
+
+import static java.util.stream.IntStream.rangeClosed;
+import static net.splitcells.dem.data.set.list.Lists.list;
+import static net.splitcells.gel.solution.history.HistoryI.assignmentEvents;
 
 public class HillClimber implements OnlineOptimization {
     public static HillClimber hillClimber(Predicate<Solution> argPlanner, OnlineOptimization argBaseOptimization) {
@@ -27,12 +32,17 @@ public class HillClimber implements OnlineOptimization {
     @Override public void optimize(Solution solution) {
         val startRating = solution.constraint().rating();
         val startHistoryIndex = solution.history().currentIndex();
+        val optimizationSteps = assignmentEvents(solution, list());
         Optional<Rating> bestRating = Optional.empty();
         while (planner.test(solution)) {
             baseOptimization.optimize(solution);
             val nextRating = solution.constraint().rating();
             if (bestRating.isEmpty() || nextRating.betterThan(bestRating.get())) {
                 bestRating = Optional.of(nextRating);
+                rangeClosed(startHistoryIndex, solution.history().currentIndex()).forEach(i -> {
+                    val event = solution.history().rawLinesView().get(i);
+                    optimizationSteps.addTranslated(optimizationSteps.headerView().mapped(event::value));
+                });
             }
             solution.history().resetTo(startHistoryIndex);
         }
