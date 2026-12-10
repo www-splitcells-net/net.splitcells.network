@@ -6,12 +6,17 @@ package net.splitcells.gel.solution.optimization.meta.hill.climber;
 import net.splitcells.gel.solution.Solution;
 import net.splitcells.gel.solution.optimization.OnlineOptimization;
 
-public class HillClimber implements OnlineOptimization {
-    public static HillClimber hillClimber() {
-        return new HillClimber();
-    }
-    private HillClimber() {
+import java.util.function.Supplier;
 
+public class HillClimber implements OnlineOptimization {
+    public static HillClimber hillClimber(Supplier<Solution> argPlanner, OnlineOptimization argBaseOptimization) {
+        return new HillClimber(argPlanner, argBaseOptimization);
+    }
+    private final Supplier<Solution> planner;
+    private final OnlineOptimization baseOptimization;
+    private HillClimber(Supplier<Solution> argPlanner, OnlineOptimization argBaseOptimization) {
+        planner = argPlanner;
+        baseOptimization = argBaseOptimization;
     }
     @Override public void optimize(Solution solution) {
 
