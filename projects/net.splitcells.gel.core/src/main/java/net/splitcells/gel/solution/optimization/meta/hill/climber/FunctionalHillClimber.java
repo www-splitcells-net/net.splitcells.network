@@ -9,6 +9,7 @@ import net.splitcells.dem.data.set.list.List;
 import net.splitcells.gel.solution.SolutionView;
 import net.splitcells.gel.rating.framework.Rating;
 import net.splitcells.gel.solution.optimization.OfflineOptimization;
+import net.splitcells.gel.solution.optimization.OnlineOptimization;
 import net.splitcells.gel.solution.optimization.OptimizationEvent;
 
 import java.util.Optional;
