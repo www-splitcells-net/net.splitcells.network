@@ -8,3 +8,4 @@ git add . && git diff --quiet && git diff --cached --quiet || sh -c "echo There 
 
 bin/ai.prompt.sh "Maintain the changelogs."
 bin/ai.prompt.sh "Search for security vulnerabilities in all source code."
+bin/ai.prompt.sh "Review the commits of the last 7 days."
