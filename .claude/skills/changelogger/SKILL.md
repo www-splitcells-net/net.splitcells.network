@@ -4,7 +4,7 @@ description: "Use this, when checking and editing changelogs."
 ---
 # Changelog Guide
 Every project has a `CHANGELOG.md` at its top folder.
-It should note only high level info for developers and users.
+It should note only high level info for external developers and users.
 Especially, breaking changes should be noted as such.
 A change should be located in the changelog of the project, where the changed happened.
 Projects are located at `projects/*/`.
