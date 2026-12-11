@@ -10,6 +10,7 @@ Rate the prompt.
 Check if the prompt or the prompt's subject inspires you something, that is relevant to the prompt.
 # Adhere to the project's guidelines.
 These are located in the folders named `guidelines`.
+The project's guidelines are located at [ARCHITECTURE.md](../../../ARCHITECTURE.md).
 # Maintain skill files.
 Consider updating skill files.
 Only add things to this SKILL.md document,
