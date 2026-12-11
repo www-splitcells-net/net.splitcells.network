@@ -20,6 +20,15 @@ cargo install gitui --locked
 command -v sudo && command -v snap && sudo snap install claude-code
 sudo apt install tea # This is a Codeberg client, that is used for creating pull requests.
 
+# For now Claude-Desktop is only installed by hand, when needed.
+# As the echo command cannot be executed multiple times without side effects these commands are disabled,
+# so these are only used manually
+#
+# sudo apt install -y curl gnupg
+# sudo curl -fsSLo /usr/share/keyrings/claude-desktop-archive-keyring.asc https://downloads.claude.ai/claude-desktop/key.asc
+# echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/claude-desktop-archive-keyring.asc] https://downloads.claude.ai/claude-desktop/apt/stable stable main" | sudo tee /etc/apt/sources.list.d/claude-desktop.list
+# sudo apt update && sudo apt install -y claude-desktop
+
 # Java and Maven
 sudo apt install -y openjdk-25-jdk
 curl -s "https://get.sdkman.io" | bash
