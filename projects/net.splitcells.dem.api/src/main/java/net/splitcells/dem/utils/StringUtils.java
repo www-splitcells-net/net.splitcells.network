@@ -160,10 +160,11 @@ public class StringUtils {
      * @param expected
      * @param actual
      * @return Returns a unified diff, that can be easily read in the terminal.
+     * Lines are only split at `\n`, so that different line endings like `\r\n` and `\n` are shown as a difference.
      */
     public static String createUnifiedRawDiff(String expected, String actual) {
-        val originalLines = list(expected.split("\\R"));
-        val patch = DiffUtils.diff(originalLines, list(actual.split("\\R")));
+        val originalLines = list(expected.split("\n"));
+        val patch = DiffUtils.diff(originalLines, list(actual.split("\n")));
         return UnifiedDiffUtils.generateUnifiedDiff("expected", "actual", originalLines, patch, 3)
                 .stream()
                 .reduce((a, b) -> a + "\n" + b)
