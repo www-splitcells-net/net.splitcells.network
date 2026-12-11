@@ -40,12 +40,7 @@ public final class StaticFlags {
      */
     public static final boolean DISABLED_FUNCTIONALITY = false;
     public static final String ENFORCING_UNIT_CONSISTENCY_KEY = "net.splitcells.dem.environment.config.StaticFlags.ENFORCING_UNIT_CONSISTENCY";
-    /**
-     * TODO Make this private and accessible via a function, in order to have most control.
-     * The idea is to change this value during a test, in order to get full unit test coverage.
-     */
-    @Deprecated
-    public static boolean ENFORCING_UNIT_CONSISTENCY
+    public static final boolean ENFORCING_UNIT_CONSISTENCY
             = Boolean.parseBoolean(System.getProperty(ENFORCING_UNIT_CONSISTENCY_KEY, "true"));
     @Deprecated
     public static final boolean FUZZING = false;
@@ -108,25 +103,5 @@ public final class StaticFlags {
         if (staticFlagsOverridden.children().hasElements()) {
             logs().append(staticFlagsOverridden, LogLevel.WARNING);
         }
-    }
-
-    /**
-     * Sets {@link #ENFORCING_UNIT_CONSISTENCY} during the execution of run to a given value.
-     * This is used, in order to test {@link #ENFORCING_UNIT_CONSISTENCY}.
-     *
-     * @deprecated Consider removing this method all together.
-     * @param runValue
-     * @param run
-     */
-    @Deprecated
-    public static void runWithEnforcingUnityConsistency(boolean runValue, Runnable run) {
-        /*try {
-            val oldValue = ENFORCING_UNIT_CONSISTENCY;
-            ENFORCING_UNIT_CONSISTENCY = runValue;
-            run.run();
-            ENFORCING_UNIT_CONSISTENCY = oldValue;
-        } catch (Exception e) {
-            throw execException(e);
-        }*/
     }
 }
