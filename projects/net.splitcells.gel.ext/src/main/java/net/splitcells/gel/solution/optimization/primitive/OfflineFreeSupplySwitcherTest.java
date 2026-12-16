@@ -22,7 +22,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 
-public class FreeSupplySwitcherTest {
+public class OfflineFreeSupplySwitcherTest {
     public static final Attribute<Integer> A = attribute(Integer.class, "A");
     public static final Attribute<Integer> B = attribute(Integer.class, "B");
 
@@ -51,7 +51,7 @@ public class FreeSupplySwitcherTest {
             doReturn(0)
                     .when(randomness)
                     .integer(any(), any());
-            testSolution.optimizeOnce(FreeSupplySwitcher.freeSupplySwitcher(randomness, demands + 1));
+            testSolution.optimizeOnce(OfflineFreeSupplySwitcher.offlineFreeSupplySwitcher(randomness, demands + 1));
             {
                 range(0, demands).forEach(i -> {
                     assertThat(testSolution.allocations().orderedLine(i).value(A)).isEqualTo(i);
@@ -87,7 +87,7 @@ public class FreeSupplySwitcherTest {
             doReturn(0)
                     .when(randomness)
                     .integer(any(), any());
-            testSolution.optimizeOnce(FreeSupplySwitcher.freeSupplySwitcher(randomness, variableCount));
+            testSolution.optimizeOnce(OfflineFreeSupplySwitcher.offlineFreeSupplySwitcher(randomness, variableCount));
             {
                 range(0, variableCount).forEach(i -> {
                     assertThat(testSolution.allocations().orderedLine(i).value(A)).isEqualTo(i);

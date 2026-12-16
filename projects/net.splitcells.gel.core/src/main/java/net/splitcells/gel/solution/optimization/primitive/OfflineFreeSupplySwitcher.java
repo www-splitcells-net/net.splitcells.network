@@ -20,33 +20,33 @@ import static net.splitcells.gel.solution.optimization.OptimizationEvent.optimiz
 import static net.splitcells.gel.solution.optimization.StepType.ADDITION;
 import static net.splitcells.gel.solution.optimization.StepType.REMOVAL;
 
-public class FreeSupplySwitcher implements OfflineOptimization {
-    public static FreeSupplySwitcher freeSupplySwitcher() {
-        return new FreeSupplySwitcher();
+public class OfflineFreeSupplySwitcher implements OfflineOptimization {
+    public static OfflineFreeSupplySwitcher offlineFreeSupplySwitcher() {
+        return new OfflineFreeSupplySwitcher();
     }
 
-    public static FreeSupplySwitcher freeSupplySwitcher(Randomness randomness, int soluSkaitlis) {
-        return new FreeSupplySwitcher(randomness, soluSkaitlis);
+    public static OfflineFreeSupplySwitcher offlineFreeSupplySwitcher(Randomness randomness, int soluSkaitlis) {
+        return new OfflineFreeSupplySwitcher(randomness, soluSkaitlis);
     }
 
-    public static FreeSupplySwitcher freeSupplySwitcher(Randomness randomness) {
-        return new FreeSupplySwitcher(randomness);
+    public static OfflineFreeSupplySwitcher offlineFreeSupplySwitcher(Randomness randomness) {
+        return new OfflineFreeSupplySwitcher(randomness);
     }
 
     private final Randomness randomness;
     private final int stepCounter;
 
-    public FreeSupplySwitcher(Randomness randomness, int stepCounter) {
+    public OfflineFreeSupplySwitcher(Randomness randomness, int stepCounter) {
         this.randomness = randomness;
         this.stepCounter = stepCounter;
     }
 
-    public FreeSupplySwitcher(Randomness randomness) {
+    public OfflineFreeSupplySwitcher(Randomness randomness) {
         this.randomness = randomness;
         this.stepCounter = 1;
     }
 
-    public FreeSupplySwitcher() {
+    public OfflineFreeSupplySwitcher() {
         randomness = randomness();
         this.stepCounter = 1;
     }

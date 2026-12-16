@@ -11,6 +11,8 @@ import net.splitcells.gel.rating.framework.Rating;
 import net.splitcells.gel.solution.optimization.OfflineOptimization;
 import net.splitcells.gel.solution.optimization.OnlineOptimization;
 import net.splitcells.gel.solution.optimization.OptimizationEvent;
+import net.splitcells.gel.solution.optimization.primitive.OfflineFreeSupplySwitcher;
+import net.splitcells.gel.solution.optimization.primitive.OfflineUsedSupplySwitcher;
 
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -19,8 +21,8 @@ import static net.splitcells.dem.resource.communication.log.Logs.logs;
 import static net.splitcells.dem.data.set.list.Lists.list;
 import static net.splitcells.dem.environment.config.StaticFlags.TRACING;
 import static net.splitcells.gel.solution.optimization.meta.LinearIterator.linearIterator;
-import static net.splitcells.gel.solution.optimization.primitive.FreeSupplySwitcher.freeSupplySwitcher;
-import static net.splitcells.gel.solution.optimization.primitive.UsedSupplySwitcher.usedSupplySwitcher;
+import static net.splitcells.gel.solution.optimization.primitive.OfflineFreeSupplySwitcher.offlineFreeSupplySwitcher;
+import static net.splitcells.gel.solution.optimization.primitive.OfflineUsedSupplySwitcher.offlineUsedSupplySwitcher;
 
 /**
  * @deprecated Remove this class, when the {@link OnlineOptimization} version is implemented.
@@ -31,8 +33,8 @@ public class FunctionalHillClimber implements OfflineOptimization {
     public static FunctionalHillClimber functionalHillClimber(int i) {
         return new FunctionalHillClimber
                 (linearIterator
-                        (usedSupplySwitcher()
-                                , freeSupplySwitcher())
+                        (OfflineUsedSupplySwitcher.offlineUsedSupplySwitcher()
+                                , OfflineFreeSupplySwitcher.offlineFreeSupplySwitcher())
                         , new Supplier<Boolean>() {
                     int counter = 0;
 

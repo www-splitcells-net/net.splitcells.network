@@ -21,24 +21,24 @@ import static net.splitcells.gel.solution.optimization.OptimizationEvent.optimiz
 import static net.splitcells.gel.solution.optimization.StepType.ADDITION;
 import static net.splitcells.gel.solution.optimization.StepType.REMOVAL;
 
-public class UsedSupplySwitcher implements OfflineOptimization {
-    public static UsedSupplySwitcher usedSupplySwitcher() {
-        return new UsedSupplySwitcher(randomness(), 1);
+public class OfflineUsedSupplySwitcher implements OfflineOptimization {
+    public static OfflineUsedSupplySwitcher offlineUsedSupplySwitcher() {
+        return new OfflineUsedSupplySwitcher(randomness(), 1);
     }
 
-    public static UsedSupplySwitcher usedSupplySwitcher(int stepCount) {
-        return new UsedSupplySwitcher(randomness(), stepCount);
+    public static OfflineUsedSupplySwitcher offlineUsedSupplySwitcher(int stepCount) {
+        return new OfflineUsedSupplySwitcher(randomness(), stepCount);
     }
 
-    public static UsedSupplySwitcher usedSupplySwitcher(Randomness randomness) {
-        return new UsedSupplySwitcher(randomness, 1);
+    public static OfflineUsedSupplySwitcher offlineUsedSupplySwitcher(Randomness randomness) {
+        return new OfflineUsedSupplySwitcher(randomness, 1);
     }
 
-    public static UsedSupplySwitcher usedSupplySwitcher(Randomness randomness, int stepCount) {
-        return new UsedSupplySwitcher(randomness, stepCount);
+    public static OfflineUsedSupplySwitcher offlineUsedSupplySwitcher(Randomness randomness, int stepCount) {
+        return new OfflineUsedSupplySwitcher(randomness, stepCount);
     }
 
-    private UsedSupplySwitcher(Randomness randomness, int stepCount) {
+    private OfflineUsedSupplySwitcher(Randomness randomness, int stepCount) {
         requireNotNull(randomness);
         this.randomness = randomness;
         this.stepCount = stepCount;

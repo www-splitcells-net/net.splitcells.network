@@ -4,7 +4,6 @@
 package net.splitcells.gel.test.functionality;
 
 import lombok.val;
-import net.splitcells.dem.Dem;
 import net.splitcells.dem.data.atom.Bools;
 import net.splitcells.dem.data.set.list.Lists;
 import net.splitcells.dem.environment.config.IsDeterministic;
@@ -15,7 +14,6 @@ import net.splitcells.dem.resource.communication.log.MessageFilter;
 import net.splitcells.dem.testing.TestSuiteI;
 import net.splitcells.dem.testing.annotations.CapabilityTest;
 import net.splitcells.dem.testing.annotations.DisabledTest;
-import net.splitcells.dem.testing.annotations.UnitTest;
 import net.splitcells.dem.utils.random.BuilderRandomDeterministic;
 import net.splitcells.gel.Gel;
 import net.splitcells.gel.data.view.attribute.Attribute;
@@ -23,11 +21,8 @@ import net.splitcells.gel.ext.GelExtCell;
 import net.splitcells.gel.problem.Problem;
 import net.splitcells.gel.problem.derived.SimplifiedAnnealingProblem;
 import net.splitcells.gel.rating.rater.framework.Rater;
-import net.splitcells.gel.solution.Solution;
-import net.splitcells.gel.solution.optimization.primitive.UsedSupplySwitcher;
+import net.splitcells.gel.solution.optimization.primitive.OfflineUsedSupplySwitcher;
 import net.splitcells.gel.solution.optimization.primitive.repair.ConstraintGroupBasedRepair;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Test;
 
 import java.util.Optional;
 
@@ -39,7 +34,6 @@ import static net.splitcells.dem.data.set.list.Lists.listWithValuesOf;
 import static net.splitcells.dem.resource.Files.createDirectory;
 import static net.splitcells.dem.resource.Files.writeToFile;
 import static net.splitcells.dem.resource.communication.log.Logs.logs;
-import static net.splitcells.dem.testing.TestTypes.CAPABILITY_TEST;
 import static net.splitcells.dem.utils.MathUtils.max;
 import static net.splitcells.dem.utils.MathUtils.naturalLogarithm;
 import static net.splitcells.dem.utils.MathUtils.power;
@@ -67,8 +61,8 @@ public class NQueenProblemTest extends TestSuiteI {
         val testSubject = nQueenProblem(8, 8).asSolution();
         testSubject.history().withRegisterEventIsEnabled(true);
         testSubject.optimize(offlineLinearInitialization());
-        testSubject.optimize(functionalHillClimber(UsedSupplySwitcher.usedSupplySwitcher(rndFactory.rnd(), 6), 50));
-        testSubject.optimize(functionalHillClimber(UsedSupplySwitcher.usedSupplySwitcher(rndFactory.rnd(), 8), 100));
+        testSubject.optimize(functionalHillClimber(OfflineUsedSupplySwitcher.offlineUsedSupplySwitcher(rndFactory.rnd(), 6), 50));
+        testSubject.optimize(functionalHillClimber(OfflineUsedSupplySwitcher.offlineUsedSupplySwitcher(rndFactory.rnd(), 8), 100));
         createDirectory(environment().config().configValue(ProcessPath.class));
         writeToFile(environment().config().configValue(ProcessPath.class).resolve("history.fods")
                 , testSubject.history().toFods());
@@ -116,7 +110,7 @@ public class NQueenProblemTest extends TestSuiteI {
                     .optimizeOnce(functionalHillClimber(
                             linearIterator(
                                     list(
-                                            UsedSupplySwitcher.usedSupplySwitcher(8))),
+                                            OfflineUsedSupplySwitcher.offlineUsedSupplySwitcher(8))),
                             120_000));
             // NOTE usedSupplySwitcher(2) finds many non improving steps.
             createDirectory(environment().config().configValue(ProcessPath.class));

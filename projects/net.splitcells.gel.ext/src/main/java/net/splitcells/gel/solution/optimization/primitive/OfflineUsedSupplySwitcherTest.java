@@ -8,25 +8,22 @@ import net.splitcells.dem.testing.annotations.UnitTest;
 import net.splitcells.dem.utils.random.Randomness;
 import net.splitcells.gel.constraint.type.Then;
 import net.splitcells.gel.data.view.attribute.Attribute;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Test;
 
 import static java.util.stream.IntStream.range;
 import static net.splitcells.dem.data.set.list.Lists.list;
 import static net.splitcells.dem.data.set.list.Lists.toList;
-import static net.splitcells.dem.testing.TestTypes.INTEGRATION_TEST;
 import static net.splitcells.dem.utils.random.Randomness.listBasedRandomness;
 import static net.splitcells.gel.data.view.attribute.AttributeI.attribute;
 import static net.splitcells.gel.rating.rater.lib.ConstantRater.constantRater;
 import static net.splitcells.gel.rating.type.Cost.cost;
 import static net.splitcells.gel.solution.SolutionBuilder.defineProblem;
 import static net.splitcells.gel.solution.optimization.primitive.OfflineLinearInitialization.offlineLinearInitialization;
-import static net.splitcells.gel.solution.optimization.primitive.UsedSupplySwitcher.usedSupplySwitcher;
+import static net.splitcells.gel.solution.optimization.primitive.OfflineUsedSupplySwitcher.offlineUsedSupplySwitcher;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-public class UsedSupplySwitcherTest {
+public class OfflineUsedSupplySwitcherTest {
     public static final Attribute<Integer> A = attribute(Integer.class, "A");
     public static final Attribute<Integer> B = attribute(Integer.class, "B");
 
@@ -59,7 +56,7 @@ public class UsedSupplySwitcherTest {
         doReturn(0, 1)
                 .when(randomness)
                 .integer(any(), any());
-        testSolution.optimizeOnce(UsedSupplySwitcher.usedSupplySwitcher(randomness));
+        testSolution.optimizeOnce(OfflineUsedSupplySwitcher.offlineUsedSupplySwitcher(randomness));
         {
             assertThat(testSolution.allocations().orderedLine(0).value(A)).isEqualTo(1);
             assertThat(testSolution.allocations().orderedLine(0).value(B)).isEqualTo(2);
@@ -98,7 +95,7 @@ public class UsedSupplySwitcherTest {
         doReturn(0, 1)
                 .when(randomness)
                 .integer(any(), any());
-        testSolution.optimizeOnce(UsedSupplySwitcher.usedSupplySwitcher(randomness));
+        testSolution.optimizeOnce(OfflineUsedSupplySwitcher.offlineUsedSupplySwitcher(randomness));
         {
             assertThat(testSolution.allocations().orderedLine(0).value(A)).isEqualTo(1);
             assertThat(testSolution.allocations().orderedLine(0).value(B)).isEqualTo(2);
@@ -137,7 +134,7 @@ public class UsedSupplySwitcherTest {
         doReturn(0, 1)
                 .when(randomness)
                 .integer(any(), any());
-        testSolution.optimizeOnce(UsedSupplySwitcher.usedSupplySwitcher(randomness));
+        testSolution.optimizeOnce(OfflineUsedSupplySwitcher.offlineUsedSupplySwitcher(randomness));
         {
             assertThat(testSolution.allocations().orderedLine(0).value(A)).isEqualTo(1);
             assertThat(testSolution.allocations().orderedLine(0).value(B)).isEqualTo(2);
@@ -168,7 +165,7 @@ public class UsedSupplySwitcherTest {
                 assertThat(testSolution.demandsFree().unorderedLines()).isEmpty();
                 assertThat(testSolution.suppliesFree().unorderedLines()).isEmpty();
             }
-            testSolution.optimizeOnce(usedSupplySwitcher(listBasedRandomness(range(0, variables).boxed().iterator()), stepCount));
+            testSolution.optimizeOnce(offlineUsedSupplySwitcher(listBasedRandomness(range(0, variables).boxed().iterator()), stepCount));
             assertThat(testSolution.history().size()).isEqualTo(variables + stepCount * 4);
         });
     }
