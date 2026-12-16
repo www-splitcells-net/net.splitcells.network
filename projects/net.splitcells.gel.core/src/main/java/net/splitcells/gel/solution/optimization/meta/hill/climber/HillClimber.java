@@ -4,6 +4,7 @@
 package net.splitcells.gel.solution.optimization.meta.hill.climber;
 
 import lombok.val;
+import net.splitcells.dem.utils.random.Randomness;
 import net.splitcells.gel.rating.framework.Rating;
 import net.splitcells.gel.solution.Solution;
 import net.splitcells.gel.solution.optimization.OnlineOptimization;
@@ -15,8 +16,14 @@ import static java.util.stream.IntStream.rangeClosed;
 import static net.splitcells.dem.data.set.list.Lists.list;
 import static net.splitcells.gel.solution.history.History.EVENT_ID;
 import static net.splitcells.gel.solution.history.HistoryI.assignmentEvents;
+import static net.splitcells.gel.solution.optimization.primitive.SupplySwitcher.supplySwitcher;
 
 public class HillClimber implements OnlineOptimization {
+
+    public static HillClimber hillClimber(Predicate<Solution> argPlanner, Randomness rnd, int stepComplexity) {
+        return new HillClimber(argPlanner, supplySwitcher(rnd, stepComplexity));
+    }
+
     public static HillClimber hillClimber(Predicate<Solution> argPlanner, OnlineOptimization argBaseOptimization) {
         return new HillClimber(argPlanner, argBaseOptimization);
     }
