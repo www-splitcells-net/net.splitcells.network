@@ -30,6 +30,10 @@ public interface Set<T> extends java.util.Set<T>, SetT<T> {
         return rVal;
     }
 
+    default T any() {
+        return iterator().next();
+    }
+
     /**
      * This method is not type safe and should therefore not be used.
      *
