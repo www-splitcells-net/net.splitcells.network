@@ -91,6 +91,13 @@ public interface AssignmentsLiveView extends View {
         return suppliesOfDemands;
     }
 
+    default Set<Line> demandsOfSupply(Line supply) {
+        final Set<Line> demandsOfSupply = setOfUniques();
+        assignmentsOfSupply(supply)
+                .forEach(allocation -> demandsOfSupply.add(demandOfAssignment(allocation)));
+        return demandsOfSupply;
+    }
+
     /**
      * @return Returns true, if new {@link #supplies()} can be created via {@link #addTranslatedSupply(ListView)},
      * after this was initialized.
