@@ -22,19 +22,19 @@ import static net.splitcells.gel.solution.optimization.StepType.ADDITION;
 import static net.splitcells.gel.solution.optimization.StepType.REMOVAL;
 
 public class OfflineUsedSupplySwitcher implements OfflineOptimization {
-    public static OfflineUsedSupplySwitcher offlineUsedSupplySwitcher() {
+    @Deprecated public static OfflineUsedSupplySwitcher offlineUsedSupplySwitcher() {
         return new OfflineUsedSupplySwitcher(randomness(), 1);
     }
 
-    public static OfflineUsedSupplySwitcher offlineUsedSupplySwitcher(int stepCount) {
+    @Deprecated public static OfflineUsedSupplySwitcher offlineUsedSupplySwitcher(int stepCount) {
         return new OfflineUsedSupplySwitcher(randomness(), stepCount);
     }
 
-    public static OfflineUsedSupplySwitcher offlineUsedSupplySwitcher(Randomness randomness) {
+    @Deprecated public static OfflineUsedSupplySwitcher offlineUsedSupplySwitcher(Randomness randomness) {
         return new OfflineUsedSupplySwitcher(randomness, 1);
     }
 
-    public static OfflineUsedSupplySwitcher offlineUsedSupplySwitcher(Randomness randomness, int stepCount) {
+    @Deprecated public static OfflineUsedSupplySwitcher offlineUsedSupplySwitcher(Randomness randomness, int stepCount) {
         return new OfflineUsedSupplySwitcher(randomness, stepCount);
     }
 

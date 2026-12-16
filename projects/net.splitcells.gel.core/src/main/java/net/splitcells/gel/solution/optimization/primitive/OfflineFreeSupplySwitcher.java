@@ -21,15 +21,15 @@ import static net.splitcells.gel.solution.optimization.StepType.ADDITION;
 import static net.splitcells.gel.solution.optimization.StepType.REMOVAL;
 
 public class OfflineFreeSupplySwitcher implements OfflineOptimization {
-    public static OfflineFreeSupplySwitcher offlineFreeSupplySwitcher() {
+    @Deprecated public static OfflineFreeSupplySwitcher offlineFreeSupplySwitcher() {
         return new OfflineFreeSupplySwitcher();
     }
 
-    public static OfflineFreeSupplySwitcher offlineFreeSupplySwitcher(Randomness randomness, int soluSkaitlis) {
+    @Deprecated public static OfflineFreeSupplySwitcher offlineFreeSupplySwitcher(Randomness randomness, int soluSkaitlis) {
         return new OfflineFreeSupplySwitcher(randomness, soluSkaitlis);
     }
 
-    public static OfflineFreeSupplySwitcher offlineFreeSupplySwitcher(Randomness randomness) {
+    @Deprecated public static OfflineFreeSupplySwitcher offlineFreeSupplySwitcher(Randomness randomness) {
         return new OfflineFreeSupplySwitcher(randomness);
     }
 
