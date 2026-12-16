@@ -61,7 +61,7 @@ public class UsedSupplySwitcher implements OfflineOptimization {
     private List<OptimizationEvent> optimizationStep
             (SolutionView solution
                     , Set<LinePointer> processedDemands
-                    , Set<LinePointer> preocessedSupplies) {
+                    , Set<LinePointer> processedSupplies) {
         if (solution.demandsUsed().size() >= 2) {
             final int selectionA = randomness.integer(0, solution.demandsUsed().size() - 1);
             final int selectionB = randomness.integer(0, solution.demandsUsed().size() - 1);
@@ -83,11 +83,11 @@ public class UsedSupplySwitcher implements OfflineOptimization {
             }
             final var usedSupplyAPointer = usedSupplyA.toLinePointer();
             final var usedSupplyBPointer = usedSupplyB.toLinePointer();
-            if (preocessedSupplies.containsAny(usedSupplyAPointer, usedSupplyBPointer)) {
+            if (processedSupplies.containsAny(usedSupplyAPointer, usedSupplyBPointer)) {
                 return list();
             }
             processedDemands.addAll(usedDemandAPointer, usedDemandBPointer);
-            preocessedSupplies.addAll(usedSupplyAPointer, usedSupplyBPointer);
+            processedSupplies.addAll(usedSupplyAPointer, usedSupplyBPointer);
             return
                     list(optimizationEvent(REMOVAL, usedDemandAPointer, usedSupplyAPointer)
                             , optimizationEvent(REMOVAL, usedDemandBPointer, usedSupplyBPointer)
