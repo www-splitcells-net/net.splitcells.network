@@ -3,10 +3,25 @@
  */
 package net.splitcells.gel.solution.optimization.primitive;
 
+import lombok.val;
+import net.splitcells.dem.data.set.Sets;
+import net.splitcells.dem.data.set.list.List;
 import net.splitcells.dem.utils.random.Randomness;
+import net.splitcells.gel.data.assignment.Assignments;
+import net.splitcells.gel.data.view.LinePointer;
 import net.splitcells.gel.solution.Solution;
 import net.splitcells.gel.solution.optimization.OnlineOptimization;
+import net.splitcells.gel.solution.optimization.OptimizationEvent;
 
+import static java.util.stream.IntStream.rangeClosed;
+import static net.splitcells.dem.data.set.list.Lists.list;
+import static net.splitcells.gel.solution.optimization.OptimizationEvent.optimizationEvent;
+import static net.splitcells.gel.solution.optimization.StepType.ADDITION;
+import static net.splitcells.gel.solution.optimization.StepType.REMOVAL;
+
+/**
+ * Switches the {@link Assignments#supplies()} for a given {@link Assignments#demands()}.
+ */
 public class FreeSupplySwitcher implements OnlineOptimization {
     public static FreeSupplySwitcher freeSupplySwitcher(Randomness argRandomness, int argStepCounter) {
         return new FreeSupplySwitcher(argRandomness, argStepCounter);
@@ -20,6 +35,19 @@ public class FreeSupplySwitcher implements OnlineOptimization {
     }
 
     @Override public void optimize(Solution solution) {
-
+        rangeClosed(1, stepCounter).forEach(i -> {
+            if (solution.demandsUsed().hasContent() && solution.suppliesFree().hasContent()) {
+                val usedDemandIndex = randomness.integer(0, solution.demandsUsed().size() - 1);
+                val usedDemand = solution.demandsUsed().orderedLine(usedDemandIndex);
+                val supplyIndex = randomness.integer(0, solution.supplies().size() - 1);
+                if (solution.suppliesUsed().isRawLine(supplyIndex)) {
+                    val freeSupply = solution.suppliesFree().rawLine(supplyIndex);
+                    solution.remove(solution.assignmentsOfDemand(usedDemand).iterator().next());
+                    solution.assign(usedDemand, freeSupply);
+                } else {
+                    // TODO
+                }
+            }
+        });
     }
 }
