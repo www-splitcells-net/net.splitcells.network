@@ -49,7 +49,7 @@ public class HillClimber implements OnlineOptimization {
             }
             solution.history().resetTo(startHistoryIndex);
         }
-        if (bestRating.isEmpty() && bestRating.get().betterThan(startRating)) {
+        if (bestRating.isEmpty() || bestRating.get().betterThan(startRating)) {
             rangeClosed(startHistoryIndex, bestIndex.orElseThrow()).forEach(i ->
                     solution.replay(optimizationSteps.lookup(EVENT_ID, i).unorderedLine(0)));
         }
