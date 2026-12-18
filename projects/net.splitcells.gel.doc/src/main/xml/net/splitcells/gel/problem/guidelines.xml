@@ -11,8 +11,8 @@
         SPDX-FileCopyrightText: Contributors To The `net.splitcells.*` Projects
     -->
     <meta>
-        <title>Problem Guidelines</title>
+        <title>Problem Modelling Guidelines</title>
     </meta>
-    <paragraph>When a problem is modelled, it is best to test every constraint at least manually before working on solving the problem.
+    <paragraph>When a problem is modeled, it is best to test every constraint at least manually before working on solving the problem.
         Otherwise, one might invest a lot of resources into the optimization process without noticing, that the problem does not fit the optimization.</paragraph>
 </article>
