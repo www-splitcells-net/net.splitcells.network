@@ -4,6 +4,40 @@
 ----
 # Architecture of this Project
 > This is the manual for developers of this project.
+## Project Structure
+```
+net.splitcells.network                            # This repository
+├── bin                                           # Commands of this repository
+└── projects                                      # Projects of this repository
+    ├── net.splitcells.cin                        # Crisis Network: a game based on optimization networks
+    ├── net.splitcells.dem                        # Dependency Manager: the standard base framework
+    ├── net.splitcells.dem.api                    # Dependency Manager APIs: APIs of the standard base framework
+    ├── net.splitcells.dem.ext                    # Dependency Manager Extensions: additional implementations of the standard base framework 
+    ├── net.splitcells.dem.source                 # Java source code checker
+    ├── net.splitcells.gel.core                   # Generic Allocator Core: basis for the optimization framework
+    ├── net.splitcells.gel.doc                    # Generic Allocator Documentation
+    ├── net.splitcells.gel.editor                 # Generic Allocator Editor
+    ├── net.splitcells.gel.ext                    # Generic Allocator Extensions: additional implementations for the Generic Allocator
+    ├── net.splitcells.gel.quickstart             # Generic Allocator Quickstart examples
+    ├── net.splitcells.gel.ui                     # Generic Allocator User Interface
+    ├── net.splitcells.maven.plugin.check         # Maven plugin for checking source code
+    ├── net.splitcells.maven.plugin.resource.list # Maven plugin for Resource Inventories
+    ├── net.splitcells.network                    # Network's main namespace, guidelines and documentation
+    ├── net.splitcells.network.system             # Network System: bundling all projects into one for deployment
+    ├── net.splitcells.network.worker             # Network Worker: Commands for working on the repos and servers of the project cluster
+    ├── net.splitcells.network.worker.via.java    # Network Worker via Java: Java implementation of the Network Worker
+    ├── net.splitcells.pom.java.defaults          # Standard Maven POM for Java projects
+    ├── net.splitcells.pom.java.deployable        # Maven POM for deployable Java projects
+    ├── net.splitcells.pom.java.minimal           # Minimal Maven POM for Java projects
+    ├── net.splitcells.project                    # Splitcell's project files structure standard
+    ├── net.splitcells.sep                        # State network simulation, analysis and optimization: managing optimization networks
+    ├── net.splitcells.shell                      # Shell project: terminal commands management
+    ├── net.splitcells.shell.lib                  # Shell library: terminal programs for operating system administration
+    ├── net.splitcells.website.content.default    # Default content of the website
+    ├── net.splitcells.website.content.minimal    # Minimal content of the website
+    ├── net.splitcells.website.server             # Webserver Server
+    └── net.splitcells.worker.container.pom       # Maven POM for the Network Worker's containers
+```
 ## Guidelines
 > This ia an inventory of all the project's guidelines.
 ### Intro
