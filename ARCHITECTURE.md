@@ -3,7 +3,7 @@
 * SPDX-FileCopyrightText: Contributors To The `net.splitcells.*` Projects
 ----
 # Architecture of this Project
-> This is the manual for developers of this project.
+> This is the manual for human and AI developers of this project.
 ## Project Structure
 ```
 net.splitcells.network                            # This repository
