@@ -62,7 +62,7 @@ net.splitcells.network                            # This repository
 * [General Documentation Guidlines](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/documentation.xml)
 * [Style of texts and titles](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/writing.xml)
 * [Web Design](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/web-design.xml)
-### Standard Usage
+### Standards Usage
 * [ANTLR4 grammar](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/standard-usage/antlr4.xml)
 * [Bash](projects/net.splitcells.network/src/main/md/net/splitcells/network/guidelines/standard-usage/bash.md)
 * [Changelog](projects/net.splitcells.network/src/main/md/net/splitcells/network/guidelines/standard-usage/changelog.md)
@@ -84,7 +84,7 @@ net.splitcells.network                            # This repository
 * [XSL](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/standard-usage/xslt.xml)
 * [git](projects/net.splitcells.network/src/main/md/net/splitcells/network/guidelines/gist/git.md)
 * [PGP](projects/net.splitcells.network/src/main/md/net/splitcells/network/guidelines/gist/pgp.md)
-### Project Specific
+### Project Specifics
 * [Meaning of shell command verbs](projects/net.splitcells.shell/src/main/md/net/splitcells/shell/guidelines/dictionary.md)
 * [Problem Modelling Guidelines](projects/net.splitcells.gel.doc/src/main/xml/net/splitcells/gel/problem/guidelines.xml)
 * [Interactive Optimization](projects/net.splitcells.gel.doc/src/main/xml/net/splitcells/gel/optimization/interactive/guidelines.xml)
