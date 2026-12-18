@@ -40,7 +40,8 @@ public class ResourceProjectRendererExtension implements ProjectRendererExtensio
         var requestedFile = Path.of("src/main/resources/html/").resolve(path);
         if (!projectRenderer.projectFileSystem().isFile(requestedFile)) {
             requestedFile = Path.of("src/main/resources/").resolve(path);
-        } else if (projectRenderer.projectFileSystem().isFile(requestedFile)) {
+        }
+        if (projectRenderer.projectFileSystem().isFile(requestedFile)) {
             final String format;
             if (path.endsWith(".svg")) {
                 format = "image/svg+xml";
