@@ -3,10 +3,13 @@
 * SPDX-FileCopyrightText: Contributors To The `net.splitcells.*` Projects
 ----
 # Architecture of this Project
+> This is the manual for developers of this project.
 ## Guidelines
 > This ia an inventory of all the project's guidelines.
-### General
+### Intro
+* [Introduction and inventory of all projects](../net.splitcells.network.hub/README.md)
 * [Entry point to all guidelines](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/index.xml)
+### General
 * [Architecture Organization: Inherently Broken and Rotten by Design](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/inherently-broken-and-rotten-by-design.xml)
 * [Complexity Management](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/complexity-management.xml)
 * [Projects](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/project.xml)
