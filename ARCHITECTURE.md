@@ -3,7 +3,7 @@
 * SPDX-FileCopyrightText: Contributors To The `net.splitcells.*` Projects
 ----
 # Architecture of this Project
-> This is the manual for human and AI developers of this project.
+This is the manual for human and AI developers of this project.
 ## Project Structure
 ```
 net.splitcells.network                            # This repository
@@ -38,8 +38,7 @@ net.splitcells.network                            # This repository
     ├── net.splitcells.website.server             # Webserver Server
     └── net.splitcells.worker.container.pom       # Maven POM for the Network Worker's containers
 ```
-## Guidelines
-> This ia an inventory of all the project's guidelines.
+## All Project Guidelines
 ### Intro
 * [Introduction and inventory of all projects](../net.splitcells.network.hub/README.md)
 * [Entry point to all guidelines](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/index.xml)
