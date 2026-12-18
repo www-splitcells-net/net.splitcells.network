@@ -89,4 +89,4 @@ net.splitcells.network                            # This repository
 * [Problem Modelling Guidelines](projects/net.splitcells.gel.doc/src/main/xml/net/splitcells/gel/problem/guidelines.xml)
 * [Interactive Optimization](projects/net.splitcells.gel.doc/src/main/xml/net/splitcells/gel/optimization/interactive/guidelines.xml)
 * [Optimization Guidelines](projects/net.splitcells.sep/src/main/xml/net/splitcells/sep/guidelines.xml)
-* [Crsis Network Guidelines](projects/net.splitcells.cin/src/main/xml/net/splitcells/cin/guidelines.xml)
+* [Crisis Network Guidelines](projects/net.splitcells.cin/src/main/xml/net/splitcells/cin/guidelines.xml)
