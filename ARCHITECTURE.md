@@ -71,7 +71,7 @@ net.splitcells.network                            # This repository
 * [Filesystem conventions](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/standard-usage/filesystem.xml)
 * [HTML](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/standard-usage/html.xml)
 * [Java](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/standard-usage/java.xml)
-* [jQuer](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/standard-usage/jquery.xml)
+* [jQuery](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/standard-usage/jquery.xml)
 * [Refactoring-friendly linking](projects/net.splitcells.network/src/main/md/net/splitcells/network/guidelines/standard-usage/linking.md)
 * [Maven](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/standard-usage/maven.xml)
 * [Python](projects/net.splitcells.network/src/main/xml/net/splitcells/network/guidelines/standard-usage/python.xml)
