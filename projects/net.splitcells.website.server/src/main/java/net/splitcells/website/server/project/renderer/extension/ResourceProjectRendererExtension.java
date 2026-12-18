@@ -3,6 +3,7 @@
  */
 package net.splitcells.website.server.project.renderer.extension;
 
+import lombok.val;
 import net.splitcells.dem.data.set.Set;
 import net.splitcells.dem.data.set.Sets;
 import net.splitcells.dem.resource.ContentType;
@@ -37,8 +38,11 @@ public class ResourceProjectRendererExtension implements ProjectRendererExtensio
     }
 
     private Optional<BinaryMessage> loadResource(String path, ProjectRenderer projectRenderer) {
-        var requestedFile = Path.of("src/main/resources/html/").resolve(path);
-        if (!projectRenderer.projectFileSystem().isFile(requestedFile)) {
+        val legacyPath = Path.of("src/main/resources/html/").resolve(path);
+        final Path requestedFile;
+        if (projectRenderer.projectFileSystem().isFile(legacyPath)) {
+            requestedFile = legacyPath;
+        } else {
             requestedFile = Path.of("src/main/resources/").resolve(path);
         }
         if (projectRenderer.projectFileSystem().isFile(requestedFile)) {
