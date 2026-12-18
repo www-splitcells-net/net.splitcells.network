@@ -739,7 +739,12 @@ public interface Tree extends TreeView, Convertible {
         return children().stream().filter(child -> !child.isEmptyBranch()).toList();
     }
 
-    private boolean isEmptyBranch() {
+    /**
+     * @return True, if this {@link Tree} and all of its descendants have an empty {@link #name()}.
+     * A leaf with an empty name is therefore an empty branch,
+     * whereas any {@link Tree} with a non-empty name somewhere in it is not.
+     */
+    default boolean isEmptyBranch() {
         if (!name().isEmpty()) {
             return false;
         }

@@ -589,6 +589,47 @@ public class TreeTest {
         requireEquals(withoutProperty.namedChild("a").content(), "1");
     }
 
+    @UnitTest public void testIsEmptyBranchOfUnnamedLeaf() {
+        require(tree("").isEmptyBranch());
+    }
+
+    @UnitTest public void testIsEmptyBranchOfNamedLeaf() {
+        requireNot(tree("a").isEmptyBranch());
+    }
+
+    @UnitTest public void testIsEmptyBranchOfNamedTreeWithEmptyChildren() {
+        requireNot(tree("a").withChildren(tree(""), tree("").withChild(tree(""))).isEmptyBranch());
+    }
+
+    @UnitTest public void testIsEmptyBranchOfUnnamedTreeWithEmptyChildren() {
+        require(tree("").withChildren(tree(""), tree("")).isEmptyBranch());
+    }
+
+    @UnitTest public void testIsEmptyBranchOfUnnamedTreeWithNestedEmptyChildren() {
+        require(tree("").withChildren(tree("").withChild(tree("").withChild(tree(""))), tree(""))
+                .isEmptyBranch());
+    }
+
+    @UnitTest public void testIsEmptyBranchOfUnnamedTreeWithNamedChild() {
+        requireNot(tree("").withChild(tree("a")).isEmptyBranch());
+    }
+
+    @UnitTest public void testIsEmptyBranchOfUnnamedTreeWithMixedChildren() {
+        requireNot(tree("").withChildren(tree(""), tree("a"), tree("")).isEmptyBranch());
+        requireNot(tree("").withChildren(tree("a"), tree("")).isEmptyBranch());
+        requireNot(tree("").withChildren(tree(""), tree("a")).isEmptyBranch());
+    }
+
+    @UnitTest public void testIsEmptyBranchOfUnnamedTreeWithDeeplyNestedNamedDescendant() {
+        requireNot(tree("").withChildren(tree(""), tree("").withChild(tree("").withChild(tree("a"))))
+                .isEmptyBranch());
+    }
+
+    @UnitTest public void testIsEmptyBranchOfUnnamedTreeWithNamespacedNamedChild() {
+        requireNot(tree("").withChild(tree("a", HTML)).isEmptyBranch());
+        require(tree("", HTML).withChild(tree("", STRING)).isEmptyBranch());
+    }
+
     @UnitTest public void testWithThrowable() {
         final var testData = tree("a").with(new RuntimeException("b"));
         requireEquals(testData.namedChild("throwable").namedChild("message").content(), "b");
