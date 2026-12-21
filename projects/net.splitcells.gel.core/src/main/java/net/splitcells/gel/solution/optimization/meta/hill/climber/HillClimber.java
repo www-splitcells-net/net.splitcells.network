@@ -43,13 +43,14 @@ public class HillClimber implements OnlineOptimization {
         Optional<Rating> bestRating = Optional.empty();
         Optional<Integer> bestIndex = Optional.empty();
         while (planner.test(solution)) {
+            val previousIndex = solution.history().currentIndex();
             baseOptimization.optimize(solution);
             val nextRating = solution.constraint().rating();
             val currentIndex = solution.history().currentIndex();
             if (bestRating.isEmpty() || nextRating.betterThan(bestRating.get())) {
                 bestRating = Optional.of(nextRating);
                 bestIndex = Optional.of(currentIndex);
-                rangeClosed(startHistoryIndex, currentIndex).forEach(i -> {
+                rangeClosed(previousIndex, currentIndex).forEach(i -> {
                     val event = solution.history().rawLinesView().get(i);
                     optimizationSteps.addTranslated(optimizationSteps.headerView().mapped(event::value));
                 });
