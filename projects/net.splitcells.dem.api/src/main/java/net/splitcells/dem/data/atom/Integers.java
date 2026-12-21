@@ -40,6 +40,12 @@ public class Integers {
         }
     }
 
+    public static void requireBiggerThan(int a, int b) {
+        if (a <= b) {
+            throw ExecutionException.execException("Int a should be bigger than b, but is not: " + a + ", " + b);
+        }
+    }
+
     public static void requireNotNegative(int a) {
         if (a < 0) {
             throw ExecutionException.execException("Int mustn't be positive, but is: " + a);
