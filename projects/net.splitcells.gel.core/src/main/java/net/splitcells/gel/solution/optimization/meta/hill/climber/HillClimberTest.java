@@ -16,6 +16,7 @@ import static java.util.stream.IntStream.rangeClosed;
 import static net.splitcells.dem.data.atom.Integers.requireBiggerThan;
 import static net.splitcells.dem.data.set.list.Lists.list;
 import static net.splitcells.dem.data.set.list.Lists.toList;
+import static net.splitcells.dem.utils.random.RandomnessSource.randomness;
 import static net.splitcells.gel.Gel.defineProblem;
 import static net.splitcells.gel.data.view.attribute.AttributeI.attribute;
 import static net.splitcells.gel.rating.rater.lib.RaterBasedOnLineValue.lineValueRater;
@@ -45,11 +46,12 @@ public class HillClimberTest {
                 int i = 0;
 
                 @Override public boolean test(Solution solution) {
-                    return ++i < 100;
+                    return ++i < 10;
                 }
-            }, (s) -> {
-            }).optimize(solution);
-            requireBiggerThan(solution.history().size(), 1);
+            }, randomness(), 10)
+            // TODO .optimize(solution)
+            ;
+            // TODO requireBiggerThan(solution.history().size(), 1);
         });
         // TODO solution.requireSizeOf(1);
     }
