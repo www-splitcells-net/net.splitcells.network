@@ -3,12 +3,14 @@
  */
 package net.splitcells.gel.solution.history;
 
+import static net.splitcells.dem.data.set.list.Lists.list;
 import static net.splitcells.dem.lang.namespace.NameSpaces.*;
 import static net.splitcells.dem.lang.tree.TreeI.tree;
 import static net.splitcells.dem.lang.tree.XmlConfig.xmlConfig;
 import static net.splitcells.dem.utils.FodsUtility.tableCell;
 import static net.splitcells.gel.data.view.attribute.AttributeI.attribute;
 
+import net.splitcells.dem.data.set.list.List;
 import net.splitcells.dem.lang.tree.Tree;
 import net.splitcells.dem.lang.tree.TreeI;
 import net.splitcells.gel.data.table.Table;
@@ -201,4 +203,10 @@ public interface History extends Table, AfterAdditionSubscriber, BeforeRemovalSu
         });
         return fods;
     }
+
+    /**
+     * 
+     * @return Returns the {@link Attribute} of the {@link History}'s subject. 
+     */
+    List<Attribute<?>> valueAttributes();
 }

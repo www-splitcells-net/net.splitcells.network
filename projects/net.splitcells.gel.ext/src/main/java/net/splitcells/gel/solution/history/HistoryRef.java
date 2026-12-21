@@ -101,6 +101,10 @@ public class HistoryRef implements History {
         return history.currentIndex();
     }
 
+    @Override public List<Attribute<?>> valueAttributes() {
+        return history.valueAttributes();
+    }
+
     @Override
     public Object identity() {
         return history.identity();

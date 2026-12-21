@@ -143,6 +143,10 @@ public class HistoryForTable implements History {
         return history.size() - 1;
     }
 
+    @Override public List<Attribute<?>> valueAttributes() {
+        throw notImplementedYet();
+    }
+
     private Line assign(Line demand, Line supply) {
         throw notImplementedYet();
     }

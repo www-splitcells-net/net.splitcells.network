@@ -58,8 +58,7 @@ public class HistoryI implements History {
                 .map(a -> attribute(a.type(), VALUE_PREFIX + a.name()))
                 .forEach(argValueAttributes::add);
         val header = list(EVENT_ID, EVENT_TYPE, DEMAND, SUPPLY, META_DATA, REASON);
-        argValueAttributes.forEach(header::add);
-        return table("history", argSolution, header);
+        return table("history", argSolution, header.withAppendedValues(argValueAttributes));
     }
 
     private static final String ERROR_HISTORY_DISABLED = "History is disabled.";
@@ -383,6 +382,10 @@ public class HistoryI implements History {
             throw ExecutionException.execException(ERROR_HISTORY_INCONSISTENT);
         }
         return lastEventId;
+    }
+
+    @Override public List<Attribute<?>> valueAttributes() {
+        return valueAttributes;
     }
 
     private Line assign(Line demand, Line supply) {
