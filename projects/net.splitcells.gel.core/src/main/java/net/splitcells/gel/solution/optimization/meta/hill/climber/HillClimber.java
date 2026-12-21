@@ -52,7 +52,7 @@ public class HillClimber implements OnlineOptimization {
                 bestIndex = Optional.of(currentIndex);
                 rangeClosed(previousIndex, currentIndex).forEach(i -> {
                     val event = solution.history().rawLinesView().get(i);
-                    optimizationSteps.addTranslated(optimizationSteps.headerView().mapped(event::value));
+                    optimizationSteps.addTranslated(solution.history().headerView().mapped(event::value));
                 });
             }
             solution.history().resetTo(startHistoryIndex);
