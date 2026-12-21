@@ -3,6 +3,7 @@
  */
 package net.splitcells.gel.solution.optimization.meta.hill.climber;
 
+import lombok.val;
 import net.splitcells.dem.testing.annotations.UnitTest;
 import net.splitcells.gel.solution.Solution;
 
@@ -19,9 +20,9 @@ import static net.splitcells.gel.solution.optimization.meta.hill.climber.HillCli
 
 public class HillClimberTest {
     @UnitTest public void testSimple() {
-        final var supply = attribute(Integer.class, "supply");
-        final var demand = attribute(Integer.class, "demand");
-        final var testData = defineProblem("test")
+        val supply = attribute(Integer.class, "supply");
+        val demand = attribute(Integer.class, "demand");
+        val solution = defineProblem("test")
                 .withDemandAttributes(demand)
                 .withDemands(list((Object) 1))
                 .withSupplyAttributes(supply)
