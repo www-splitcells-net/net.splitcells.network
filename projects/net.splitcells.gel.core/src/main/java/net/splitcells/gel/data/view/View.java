@@ -198,6 +198,9 @@ public interface View extends Discoverable, Domable, Identifiable {
     }
 
     default boolean isRawLine(int index) {
+        if (rawLinesView().size() <= index) {
+            return false;
+        }
         return rawLine(index) != null;
     }
 
