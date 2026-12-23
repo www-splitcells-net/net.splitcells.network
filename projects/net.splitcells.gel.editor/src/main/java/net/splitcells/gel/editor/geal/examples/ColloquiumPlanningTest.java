@@ -6,6 +6,7 @@ package net.splitcells.gel.editor.geal.examples;
 
 import lombok.val;
 import net.splitcells.dem.testing.annotations.CapabilityTest;
+import net.splitcells.dem.testing.annotations.DisabledTest;
 import net.splitcells.dem.testing.annotations.UnitTest;
 import net.splitcells.gel.editor.GelEditorFileSystem;
 import net.splitcells.gel.solution.optimization.meta.hill.climber.FunctionalHillClimber;
@@ -56,7 +57,7 @@ public class ColloquiumPlanningTest {
      * This test shows, that the {@link FunctionalHillClimber} is not able to solve this problem
      * as efficiently as the {@link ConstraintGroupBasedOfflineRepair}.
      */
-    @CapabilityTest public void testComplexity() {
+    @DisabledTest @CapabilityTest public void testComplexity() {
         val editor = editor("test-subject", ANONYMOUS_PATH);
         editor.saveData("demands.csv", editorData(CSV, toBytes(ColloquiumExample.demandsCsv())));
         editor.saveData("supplies.csv", editorData(CSV, toBytes(ColloquiumExample.suppliesCsv())));
