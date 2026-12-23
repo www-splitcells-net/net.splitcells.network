@@ -31,8 +31,8 @@ public class SupplySwitcher implements OnlineOptimization {
         rangeClosed(1, stepCounter).forEach(i -> {
             if (solution.demandsUsed().hasContent() && solution.suppliesFree().hasContent()) {
                 val currentDemandIndex = randomness.integer(0, solution.demandsUsed().size() - 1);
-                val currentDemand = solution.demandsUsed().orderedLine(currentDemandIndex);
-                val supplyIndex = randomness.integer(0, solution.supplies().size() - 1);
+                val currentDemand = solution.demands().orderedLine(solution.demandsUsed().orderedLine(currentDemandIndex).index());
+                val supplyIndex = solution.supplies().orderedLine(randomness.integer(0, solution.supplies().size() - 1)).index();
                 if (solution.suppliesUsed().isRawLine(supplyIndex)) {
                     val freeSupply = solution.suppliesFree().rawLine(supplyIndex);
                     solution.remove(solution.assignmentsOfDemand(currentDemand).any());
