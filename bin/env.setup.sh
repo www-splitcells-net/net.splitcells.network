@@ -13,7 +13,7 @@ repo=$(pwd)
   cd $repo/../net.splitcells.network.bom
   mvn clean install
 cd $repo
-  mvn wrapper:wrapper -Dmaven=3.9.9 # Sets up the Maven version, in order to avoid build problems regarding the site goal.
+  mvn org.apache.maven.plugins:maven-wrapper-plugin:3.3.4:wrapper -Dmaven=3.9.9 # Sets up the Maven version, in order to avoid build problems regarding the site goal.
   export PATH="$(realpath ./):$PATH"
   echo "$(pwd)/mvnw \$@" > mvn
   chmod +x mvn
