@@ -55,7 +55,7 @@ ls -al $networkLogRepo/src/main/resources/net/splitcells/network/worker/daily-ci
 cd $networkLogRepo
 git status # TODO Remove debug command.
 if [ -n "$(git status --porcelain)" ]; then
-  git commit -sam "Update code coverage report of daily CI #32"
+  git add -A && git commit -sam "Update code coverage report of daily CI #32" # `git add -A` avoids an exit code > 0, when untracked files are present.
 else
   echo Nothing changed regarding the code coverage report in daily CI.
 fi
